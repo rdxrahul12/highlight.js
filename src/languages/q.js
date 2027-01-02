@@ -193,40 +193,37 @@ export default function(hljs) {
   // C_NUMBER mode stopped at the digits, leaving the suffix bare, so match the
   // suffixed atom whole.
   const DATE = {
-    className: 'number',
-    relevance: 0,
+    scope: 'number',
     variants: [
       // datetime / timestamp: 2020.01.01T12:34:56.789, 2020.01.01D12:34:56.789
-      { begin: /-?\b\d{4}\.\d{2}\.\d{2}[DT]\d{2}:\d{2}:\d{2}(\.\d+)?(?![A-Za-z0-9])/ },
+      { match: /-?\b\d{4}\.\d{2}\.\d{2}[DT]\d{2}:\d{2}:\d{2}(\.\d+)?(?![A-Za-z0-9])/ },
       // date: 2020.01.01
-      { begin: /-?\b\d{4}\.\d{2}\.\d{2}(?![A-Za-z0-9])/ },
+      { match: /-?\b\d{4}\.\d{2}\.\d{2}(?![A-Za-z0-9])/ },
       // timespan: 0D12:34:56.000
-      { begin: /-?\b0D\d{2}:\d{2}:\d{2}(\.\d+)?(?![A-Za-z0-9])/ }
+      { match: /-?\b\d+D\d{2}:\d{2}:\d{2}(\.\d+)?(?![A-Za-z0-9])/ }
     ]
   };
 
   const NUMBER = {
-    className: 'number',
-    relevance: 0,
+    scope: 'number',
     variants: [
       // hexadecimal integer: 0x1a
-      { begin: /-?\b0[xX][0-9a-fA-F]+(?![A-Za-z0-9])/ },
+      { match: /-?\b0[xX][0-9a-fA-F]+(?![A-Za-z0-9])/ },
       // null and infinity atoms, optionally typed: 0N, 0Nh, 0Ni, 0Np, 0W, -0W
-      { begin: /-?\b0[NW][ghijefpmdzuntv]?(?![A-Za-z0-9])/ },
+      { match: /-?\b0[NnWw][ghijefpmdzuntv]?(?![A-Za-z0-9])/ },
       // integer or float with optional exponent and type suffix:
       // 42, 1.5, 1e3, 42j, -7h, 1z (datetime), 1n (timespan), 1v (second)
-      { begin: /-?\b\d+(\.\d*)?([eE][-+]?\d+)?[bhijefmdzuvtn]?(?![A-Za-z0-9])/ },
+      { match: /-?\b\d+(\.\d*)?([eE][-+]?\d+)?[bhijefmdzuvtn]?(?![A-Za-z0-9])/ },
       // float with no integer part: .5, .5f
-      { begin: /-?\.\d+([eE][-+]?\d+)?[bhijefmdzuvtn]?(?![A-Za-z0-9])/ }
+      { match: /-?\.\d+([eE][-+]?\d+)?[bhijefmdzuvtn]?(?![A-Za-z0-9])/ }
     ]
   };
 
   // Boolean atoms (`0b`, `1b`) are literal keywords. Keep them ahead of
   // NUMBER so they highlight as literals rather than a number plus suffix.
   const BOOLEAN = {
-    className: 'literal',
-    relevance: 0,
-    begin: /\b[01]b(?![A-Za-z0-9])/
+    scope: 'literal',
+    match: /\b[01]b(?![A-Za-z0-9])/
   };
 
   return {

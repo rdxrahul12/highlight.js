@@ -7,3 +7,4 @@ f1:{[x;y;z] show (x;y+z);sum 1 2 3}
 nor:{$[x=2*n:x div 2;raze sqrt[-2*log n?1f]*/:(sin;cos)@\:(2*pi)*n?1f;-1_.z.s 1+x]}
 
 mode:{where g=max g:count each group x}		// mode function
+0w -0w 0we 0wz 0N 0W -0W 0Ni 0Ni 106751D23:47:16.854775806 -106751D23:47:16.854775806 0D12:34:56.000 2020.01.01T12:34:56.789 0b 1b 1f 1z 1n 1v .5f 0x1a -7h x0N
