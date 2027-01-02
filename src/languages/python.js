@@ -30,7 +30,6 @@ export default function(hljs) {
     'async',
     'await',
     'break',
-    'case',
     'class',
     'continue',
     'def',
@@ -47,8 +46,6 @@ export default function(hljs) {
     'in',
     'is',
     'lambda',
-    'lazy',
-    'match',
     'nonlocal|10',
     'not',
     'or',
@@ -164,6 +161,24 @@ export default function(hljs) {
     "Type",
     "Union"
   ];
+
+  // `match`, `case` and `lazy` are soft keywords: ordinary names unless they
+  // start a statement, as in `if match:` or `raises(Error, match="x")`.
+  // https://docs.python.org/3/reference/lexical_analysis.html#soft-keywords
+  // line start, or a REPL prompt (`>>> ` / `... `)
+  const LINE_START = /(?<=^[ \t]*(?:(?:>>>|\.\.\.)[ \t]+)?)/;
+  const SOFT_KEYWORD = {
+    scope: "keyword",
+    match: regex.either(
+      regex.concat(LINE_START, /(?:match|case)/, regex.lookahead(regex.either(
+        // Spaced subjects and patterns, but not operators on a name.
+        /[ \t]+(?!(?:and|as|else|for|if|in|is|not[ \t]+in|or)(?!\p{XID_Continue}))(?:[\p{XID_Start}_0-9"'([{~]|[*-](?!=)|\.[0-9.])/u,
+        // Compact headers, but not ordinary calls or subscriptions.
+        /[([{].*[)\]}][ \t]*:/
+      ))),
+      regex.concat(IDENT_BOUNDARY, /lazy(?=[ \t]+(?:from|import)(?!\p{XID_Continue}))/u)
+    )
+  };
 
   const KEYWORDS = {
     $pattern: IDENT_RE,
@@ -534,6 +549,7 @@ export default function(hljs) {
           2: "property"
         }
       },
+      SOFT_KEYWORD,
       {
         // PEP 695 `type` statement (soft keyword): `type Point[T] = tuple[T, T]`
         // `type(obj)` and other uses keep the built-in scope.
