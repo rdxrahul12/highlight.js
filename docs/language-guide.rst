@@ -281,8 +281,9 @@ Things we fully support now that we did not always:
 * back-references within your regex matches (#1897)
 
 In v12, ``begin`` and ``end`` patterns can use look-behind assertions.
-The parser checks ``end`` at the candidate position in the full input, so a
-look-behind can inspect text before the closing delimiter.
+The parser checks both at the candidate position in the full input, so a
+look-behind can inspect text before the opening or closing delimiter,
+including text already consumed by earlier matches.
 
 
 Contributing
