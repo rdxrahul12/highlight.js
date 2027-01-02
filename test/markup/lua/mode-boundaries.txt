@@ -1,0 +1,8 @@
+function receiver:accept(
+    --[=[ A ) here does not close the parameter list. ]=]
+    value)
+    return value, "", '', [[]], [=[]=], true, false, nil
+end
+--[= This is a line comment, not a long-bracket opener.
+local result = receiver:accept("ready")
+local t = { __sub = f }
