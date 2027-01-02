@@ -28,6 +28,14 @@ Do not claim assistance on commits that were fully human.
 
 ## Grammar API preferences
 
+For grammar authoring and review work (new grammars, refreshes, and PR
+reviews), follow the language-review skill at
+`.ai/skills/language-review/SKILL.md` (plus its `LEARNINGS.md`). It is the
+source of truth for the refresh checklist: lifting modes to named constants,
+naming rules, `match` over `begin`, `illegal` removal, fixture coverage, and
+validation. The preferences below complement it; where they overlap, the
+skill's checklist governs the order of work.
+
 ### Prefer `scope` over `className`
 
 `className` is deprecated. Use `scope` (string) for the mode’s overall CSS scope in new or edited grammar code.
