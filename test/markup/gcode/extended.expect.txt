@@ -25,46 +25,46 @@
 
 <span class="hljs-comment">; WITH SANE SPACING</span>
 
-<span class="hljs-operator">N1</span>  <span class="hljs-symbol">O107</span> <span class="hljs-keyword">IF</span> [<span class="hljs-variable">#10</span> <span class="hljs-keyword">GT</span> <span class="hljs-number">5</span>]
-<span class="hljs-operator">N2</span>    <span class="hljs-title function_">G0</span> <span class="hljs-property">A0</span> <span class="hljs-property">B0</span> <span class="hljs-property">C0</span> <span class="hljs-property">U0</span> <span class="hljs-property">V0</span> <span class="hljs-property">W0</span> <span class="hljs-property">X0</span> <span class="hljs-property">Y0</span> <span class="hljs-property">Z0</span> <span class="hljs-symbol">*71</span>
-<span class="hljs-operator">N3</span>    <span class="hljs-title function_">G100</span> <span class="hljs-property">A100</span> <span class="hljs-property">B0</span>
-<span class="hljs-operator">N4</span>    <span class="hljs-title function_">G5.2</span> <span class="hljs-property">A10.2</span> <span class="hljs-property">B0</span>
-<span class="hljs-operator">N5</span>    <span class="hljs-title function_">G100</span> <span class="hljs-property">A.2</span> <span class="hljs-property">B0</span>
-<span class="hljs-operator">N6</span>    <span class="hljs-title function_">G100</span> <span class="hljs-property">A-.2</span> <span class="hljs-property">B0</span>
-<span class="hljs-operator">N7</span>    <span class="hljs-title function_">G100</span> <span class="hljs-property">A+.2</span> <span class="hljs-property">B0</span>
-<span class="hljs-operator">N8</span>    <span class="hljs-title function_">T0</span>
-<span class="hljs-operator">N9</span>    <span class="hljs-title function_">M100</span> <span class="hljs-params">F1</span> <span class="hljs-params">H2</span> <span class="hljs-params">I3</span> <span class="hljs-params">J4</span> <span class="hljs-params">K5</span> <span class="hljs-params">P6</span> <span class="hljs-params">Q7</span> <span class="hljs-params">R8</span> <span class="hljs-params">S9</span>
-<span class="hljs-operator">N10</span>   <span class="hljs-title function_">M587</span> S<span class="hljs-string">&quot;MYROUTER&quot;</span> P<span class="hljs-string">&quot;ABCxyz;&quot;</span> <span class="hljs-string">&quot;123&quot;</span>
-<span class="hljs-operator">N10</span> <span class="hljs-symbol">O107</span> <span class="hljs-keyword">ENDIF</span>
+<span class="hljs-symbol">N1</span>  <span class="hljs-symbol">O107</span> <span class="hljs-keyword">IF</span> [<span class="hljs-variable">#10</span> <span class="hljs-keyword">GT</span> <span class="hljs-number">5</span>]
+<span class="hljs-symbol">N2</span>    <span class="hljs-title function_">G0</span> <span class="hljs-property">A0</span> <span class="hljs-property">B0</span> <span class="hljs-property">C0</span> <span class="hljs-property">U0</span> <span class="hljs-property">V0</span> <span class="hljs-property">W0</span> <span class="hljs-property">X0</span> <span class="hljs-property">Y0</span> <span class="hljs-property">Z0</span> <span class="hljs-symbol">*71</span>
+<span class="hljs-symbol">N3</span>    <span class="hljs-title function_">G100</span> <span class="hljs-property">A100</span> <span class="hljs-property">B0</span>
+<span class="hljs-symbol">N4</span>    <span class="hljs-title function_">G5.2</span> <span class="hljs-property">A10.2</span> <span class="hljs-property">B0</span>
+<span class="hljs-symbol">N5</span>    <span class="hljs-title function_">G100</span> <span class="hljs-property">A.2</span> <span class="hljs-property">B0</span>
+<span class="hljs-symbol">N6</span>    <span class="hljs-title function_">G100</span> <span class="hljs-property">A-.2</span> <span class="hljs-property">B0</span>
+<span class="hljs-symbol">N7</span>    <span class="hljs-title function_">G100</span> <span class="hljs-property">A+.2</span> <span class="hljs-property">B0</span>
+<span class="hljs-symbol">N8</span>    <span class="hljs-title function_">T0</span>
+<span class="hljs-symbol">N9</span>    <span class="hljs-title function_">M100</span> <span class="hljs-params">F1</span> <span class="hljs-params">H2</span> <span class="hljs-params">I3</span> <span class="hljs-params">J4</span> <span class="hljs-params">K5</span> <span class="hljs-params">P6</span> <span class="hljs-params">Q7</span> <span class="hljs-params">R8</span> <span class="hljs-params">S9</span>
+<span class="hljs-symbol">N10</span>   <span class="hljs-title function_">M587</span> S<span class="hljs-string">&quot;MYROUTER&quot;</span> P<span class="hljs-string">&quot;ABCxyz;&quot;</span> <span class="hljs-string">&quot;123&quot;</span>
+<span class="hljs-symbol">N10</span> <span class="hljs-symbol">O107</span> <span class="hljs-keyword">ENDIF</span>
 
 
 <span class="hljs-comment">; WITH EXCESSIVE SPACING</span>
 
 <span class="hljs-symbol">O 108</span> <span class="hljs-keyword">IF</span> [<span class="hljs-variable">#10</span> <span class="hljs-keyword">GT</span> <span class="hljs-number">5</span>]
-<span class="hljs-operator">N 102</span>   <span class="hljs-title function_">G 0</span> <span class="hljs-property">A 0</span> <span class="hljs-property">B 0</span> <span class="hljs-property">C 0</span> <span class="hljs-property">U 0</span> <span class="hljs-property">V 0</span> <span class="hljs-property">W 0</span> <span class="hljs-property">X 0</span> <span class="hljs-property">Y 0</span> <span class="hljs-property">Z 0</span> <span class="hljs-symbol">*71</span>
-<span class="hljs-operator">N 103</span>   <span class="hljs-title function_">G 100</span> <span class="hljs-property">A 100</span> <span class="hljs-property">B 0</span>
-<span class="hljs-operator">N 104</span>   <span class="hljs-title function_">G 5.2</span> <span class="hljs-property">A 10.2</span> <span class="hljs-property">B 0</span>
-<span class="hljs-operator">N 105</span>   <span class="hljs-title function_">G 100</span> <span class="hljs-property">A .2</span> <span class="hljs-property">B 0</span>
-<span class="hljs-operator">N 106</span>   <span class="hljs-title function_">G 100</span> <span class="hljs-property">A -.2</span> <span class="hljs-property">B 0</span>
-<span class="hljs-operator">N 107</span>   <span class="hljs-title function_">G 100</span> <span class="hljs-property">A +.2</span> <span class="hljs-property">B 0</span>
-<span class="hljs-operator">N 108</span>   <span class="hljs-title function_">T 0</span>
-<span class="hljs-operator">N 109</span>   <span class="hljs-title function_">M 100</span> <span class="hljs-params">F 1</span> <span class="hljs-params">H 2</span> <span class="hljs-params">I 3</span> <span class="hljs-params">J 4</span> <span class="hljs-params">K 5</span> <span class="hljs-params">P 6</span> <span class="hljs-params">Q 7</span> <span class="hljs-params">R 8</span> <span class="hljs-params">S 9</span>
-<span class="hljs-operator">N 110</span> <span class="hljs-title function_">M 587</span> S <span class="hljs-string">&quot;MYROUTER&quot;</span> P <span class="hljs-string">&quot;ABCxyz;&quot;</span> <span class="hljs-string">&quot;123&quot;</span>
+<span class="hljs-symbol">N 102</span>   <span class="hljs-title function_">G 0</span> <span class="hljs-property">A 0</span> <span class="hljs-property">B 0</span> <span class="hljs-property">C 0</span> <span class="hljs-property">U 0</span> <span class="hljs-property">V 0</span> <span class="hljs-property">W 0</span> <span class="hljs-property">X 0</span> <span class="hljs-property">Y 0</span> <span class="hljs-property">Z 0</span> <span class="hljs-symbol">*71</span>
+<span class="hljs-symbol">N 103</span>   <span class="hljs-title function_">G 100</span> <span class="hljs-property">A 100</span> <span class="hljs-property">B 0</span>
+<span class="hljs-symbol">N 104</span>   <span class="hljs-title function_">G 5.2</span> <span class="hljs-property">A 10.2</span> <span class="hljs-property">B 0</span>
+<span class="hljs-symbol">N 105</span>   <span class="hljs-title function_">G 100</span> <span class="hljs-property">A .2</span> <span class="hljs-property">B 0</span>
+<span class="hljs-symbol">N 106</span>   <span class="hljs-title function_">G 100</span> <span class="hljs-property">A -.2</span> <span class="hljs-property">B 0</span>
+<span class="hljs-symbol">N 107</span>   <span class="hljs-title function_">G 100</span> <span class="hljs-property">A +.2</span> <span class="hljs-property">B 0</span>
+<span class="hljs-symbol">N 108</span>   <span class="hljs-title function_">T 0</span>
+<span class="hljs-symbol">N 109</span>   <span class="hljs-title function_">M 100</span> <span class="hljs-params">F 1</span> <span class="hljs-params">H 2</span> <span class="hljs-params">I 3</span> <span class="hljs-params">J 4</span> <span class="hljs-params">K 5</span> <span class="hljs-params">P 6</span> <span class="hljs-params">Q 7</span> <span class="hljs-params">R 8</span> <span class="hljs-params">S 9</span>
+<span class="hljs-symbol">N 110</span> <span class="hljs-title function_">M 587</span> S <span class="hljs-string">&quot;MYROUTER&quot;</span> P <span class="hljs-string">&quot;ABCxyz;&quot;</span> <span class="hljs-string">&quot;123&quot;</span>
 <span class="hljs-symbol">O 108</span> <span class="hljs-keyword">ENDIF</span>
 
 
 <span class="hljs-comment">; WITHOUT SPACING</span>
 
 <span class="hljs-symbol">O109</span><span class="hljs-keyword">IF</span>[<span class="hljs-variable">#10</span><span class="hljs-keyword">GT</span>5]
-<span class="hljs-operator">N202</span><span class="hljs-title function_">G0</span><span class="hljs-property">A0</span><span class="hljs-property">B0</span><span class="hljs-property">C0</span><span class="hljs-property">U0</span><span class="hljs-property">V0</span><span class="hljs-property">W0</span><span class="hljs-property">X0</span><span class="hljs-property">Y0</span><span class="hljs-property">Z0</span><span class="hljs-symbol">*71</span>
-<span class="hljs-operator">N203</span><span class="hljs-title function_">G100</span><span class="hljs-property">A100</span><span class="hljs-property">B0</span>
-<span class="hljs-operator">N204</span><span class="hljs-title function_">G5.2</span><span class="hljs-property">A10.2</span><span class="hljs-property">B0</span>
-<span class="hljs-operator">N205</span><span class="hljs-title function_">G100</span><span class="hljs-property">A.2</span><span class="hljs-property">B0</span>
-<span class="hljs-operator">N206</span><span class="hljs-title function_">G100</span><span class="hljs-property">A-.2</span><span class="hljs-property">B0</span>
-<span class="hljs-operator">N207</span><span class="hljs-title function_">G100</span><span class="hljs-property">A+.2</span><span class="hljs-property">B0</span>
-<span class="hljs-operator">N208</span><span class="hljs-title function_">T0</span>
-<span class="hljs-operator">N209</span><span class="hljs-title function_">M100</span><span class="hljs-params">F1</span><span class="hljs-params">H2</span><span class="hljs-params">I3</span><span class="hljs-params">J4</span><span class="hljs-params">K5</span><span class="hljs-params">P6</span><span class="hljs-params">Q7</span><span class="hljs-params">R8</span><span class="hljs-params">S9</span>
-<span class="hljs-operator">N210</span><span class="hljs-title function_">M587</span>S<span class="hljs-string">&quot;MYROUTER&quot;</span>P<span class="hljs-string">&quot;ABCxyz;&quot;</span><span class="hljs-string">&quot;123&quot;</span>
+<span class="hljs-symbol">N202</span><span class="hljs-title function_">G0</span><span class="hljs-property">A0</span><span class="hljs-property">B0</span><span class="hljs-property">C0</span><span class="hljs-property">U0</span><span class="hljs-property">V0</span><span class="hljs-property">W0</span><span class="hljs-property">X0</span><span class="hljs-property">Y0</span><span class="hljs-property">Z0</span><span class="hljs-symbol">*71</span>
+<span class="hljs-symbol">N203</span><span class="hljs-title function_">G100</span><span class="hljs-property">A100</span><span class="hljs-property">B0</span>
+<span class="hljs-symbol">N204</span><span class="hljs-title function_">G5.2</span><span class="hljs-property">A10.2</span><span class="hljs-property">B0</span>
+<span class="hljs-symbol">N205</span><span class="hljs-title function_">G100</span><span class="hljs-property">A.2</span><span class="hljs-property">B0</span>
+<span class="hljs-symbol">N206</span><span class="hljs-title function_">G100</span><span class="hljs-property">A-.2</span><span class="hljs-property">B0</span>
+<span class="hljs-symbol">N207</span><span class="hljs-title function_">G100</span><span class="hljs-property">A+.2</span><span class="hljs-property">B0</span>
+<span class="hljs-symbol">N208</span><span class="hljs-title function_">T0</span>
+<span class="hljs-symbol">N209</span><span class="hljs-title function_">M100</span><span class="hljs-params">F1</span><span class="hljs-params">H2</span><span class="hljs-params">I3</span><span class="hljs-params">J4</span><span class="hljs-params">K5</span><span class="hljs-params">P6</span><span class="hljs-params">Q7</span><span class="hljs-params">R8</span><span class="hljs-params">S9</span>
+<span class="hljs-symbol">N210</span><span class="hljs-title function_">M587</span>S<span class="hljs-string">&quot;MYROUTER&quot;</span>P<span class="hljs-string">&quot;ABCxyz;&quot;</span><span class="hljs-string">&quot;123&quot;</span>
 <span class="hljs-symbol">O109</span><span class="hljs-keyword">ENDIF</span>
 
 <span class="hljs-symbol">O&lt;boring&gt;</span> <span class="hljs-keyword">ENDSUB</span>
