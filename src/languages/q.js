@@ -25,10 +25,6 @@ export default function(hljs) {
       'update',
       'from'
     ],
-    literal: [
-      '0b',
-      '1b'
-    ],
     built_in: [
       'neg',
       'not',
@@ -193,6 +189,36 @@ export default function(hljs) {
     ]
   };
 
+  // Q numeric atoms can carry a type suffix (`1f`, `42j`, `-7h`). The standard
+  // C_NUMBER mode stopped at the digits, leaving the suffix bare, so match the
+  // suffixed atom whole.
+  const NUMBER = {
+    className: 'number',
+    relevance: 0,
+    variants: [
+      // hexadecimal integer: 0x1a
+      { begin: /-?\b0[xX][0-9a-fA-F]+(?![A-Za-z0-9])/ },
+      // null and infinity atoms, optionally typed: 0N, 0Nh, 0Ne, 0W, -0W
+      { begin: /-?0[NW][hbjef]?(?![A-Za-z0-9])/ },
+      // date: 2020.01.01 (the `D` form is a timespan, e.g. 0D12:34:56.000)
+      { begin: /-?\b\d{4}\.\d{2}\.\d{2}(?![A-Za-z0-9])/ },
+      { begin: /-?0D\d{2}:\d{2}:\d{2}(\.\d+)?(?![A-Za-z0-9])/ },
+      // integer or float with optional exponent and type suffix:
+      // 42, 1.5, 1e3, 42j, -7h, 1z (datetime), 1n (timespan), 1v (second)
+      { begin: /-?\b\d+(\.\d*)?([eE][-+]?\d+)?[bhijefmdzuvtn]?(?![A-Za-z0-9])/ },
+      // float with no integer part: .5, .5f
+      { begin: /-?\.\d+([eE][-+]?\d+)?[bhijefmdzuvtn]?(?![A-Za-z0-9])/ }
+    ]
+  };
+
+  // Boolean atoms (`0b`, `1b`) are literal keywords. Keep them ahead of
+  // NUMBER so they highlight as literals rather than a number plus suffix.
+  const BOOLEAN = {
+    className: 'literal',
+    relevance: 0,
+    begin: /\b[01]b(?![A-Za-z0-9])/
+  };
+
   return {
     name: 'Q',
     aliases: [
@@ -203,7 +229,8 @@ export default function(hljs) {
     contains: [
       hljs.modes.C_LINE_COMMENT,
       hljs.modes.DOUBLE_QUOTED_STRING,
-      hljs.modes.C_NUMBER
+      BOOLEAN,
+      NUMBER
     ]
   };
 }

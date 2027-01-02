@@ -1,0 +1,27 @@
+<span class="hljs-literal">0b</span>
+<span class="hljs-literal">1b</span>
+<span class="hljs-number">2b</span>
+0bb
+<span class="hljs-number">1f</span>
+<span class="hljs-number">1.5f</span>
+<span class="hljs-number">42j</span>
+<span class="hljs-number">-7h</span>
+<span class="hljs-number">0x1a</span>
+<span class="hljs-number">1z</span>
+<span class="hljs-number">1n</span>
+<span class="hljs-number">1v</span>
+<span class="hljs-number">1t</span>
+<span class="hljs-number">1m</span>
+<span class="hljs-number">1d</span>
+<span class="hljs-number">1u</span>
+<span class="hljs-number">.5f</span>
+<span class="hljs-number">0N</span>
+<span class="hljs-number">0Nh</span>
+<span class="hljs-number">0Ne</span>
+<span class="hljs-number">0W</span>
+<span class="hljs-number">-0W</span>
+<span class="hljs-number">0Wf</span>
+<span class="hljs-number">2020.01.01</span>
+<span class="hljs-number">2020.01</span>.01D12:<span class="hljs-number">34</span>:<span class="hljs-number">56.000000000</span>
+<span class="hljs-number">0D12:34:56.000000000</span>
+<span class="hljs-literal">1b</span>_
