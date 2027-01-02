@@ -6,25 +6,17 @@ Category: common
 */
 
 export default function(hljs) {
+  const { regex } = hljs;
+  const INPUT_LINE = {
+    // Consume one separator space outside Python, or accept a bare prompt.
+    begin: [regex.either(/^>>>/, /^\.\.\./), / |(?=$)/],
+    beginScope: { 1: "meta.prompt" },
+    end: /$/,
+    subLanguage: "python"
+  };
+
   return {
-    aliases: [ 'pycon' ],
-    contains: [
-      {
-        className: 'meta.prompt',
-        starts: {
-          // a space separates the REPL prefix from the actual code
-          // this is purely for cleaner HTML output
-          end: / |$/,
-          starts: {
-            end: '$',
-            subLanguage: 'python'
-          }
-        },
-        variants: [
-          { begin: /^>>>(?=[ ]|$)/ },
-          { begin: /^\.\.\.(?=[ ]|$)/ }
-        ]
-      }
-    ]
+    aliases: ["pycon"],
+    contains: [INPUT_LINE]
   };
 }
