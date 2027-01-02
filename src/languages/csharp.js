@@ -383,12 +383,45 @@ export default function(hljs) {
         ]
       },
       {
-        beginKeywords: 'record',
+        // `record`, `record class`, `record struct`, positional or not.
+        // The name-plus-`(` inner mode (below) gives positional records
+        // title.function + params; other records fall back to TITLE_MODE.
+        begin: /(?<!\.)\brecord(?=\s)/,
+        beginScope: 'keyword',
         end: /[{;=]/,
-        illegal: /[^\s:]/,
         contains: [
+          {
+            scope: 'keyword',
+            match: /\b(?:class|struct)\b/
+          },
+          {
+            begin: hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
+            returnBegin: true,
+            contains: [
+              hljs.inherit(hljs.TITLE_MODE, { scope: 'title.function' }),
+              GENERIC_MODIFIER
+            ]
+          },
+          { beginKeywords: 'where' },
           TITLE_MODE,
           GENERIC_MODIFIER,
+          {
+            scope: 'params',
+            begin: /\(/,
+            end: /\)/,
+            excludeBegin: true,
+            excludeEnd: true,
+            keywords: KEYWORDS,
+            contains: [
+              {
+                begin: /\(/,
+                end: /\)/,
+                keywords: KEYWORDS,
+                contains: [ 'self', ...PARAMETER_CONTENTS ]
+              },
+              ...PARAMETER_CONTENTS
+            ]
+          },
           hljs.C_LINE_COMMENT_MODE,
           hljs.C_BLOCK_COMMENT_MODE
         ]
@@ -414,7 +447,6 @@ export default function(hljs) {
         beginKeywords: 'new return throw await else var case',
       },
       {
-        scope: 'function',
         // a method's own type parameters never nest, so `<[^<>=]+>` stops at the
         // first '>': in `Task<int> Run<T>(` the name is `Run`, not `Task`.
         // Up to 10 words (modifiers and the return type) in front of the name,
@@ -434,7 +466,7 @@ export default function(hljs) {
             begin: hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
             returnBegin: true,
             contains: [
-              hljs.TITLE_MODE,
+              hljs.inherit(hljs.TITLE_MODE, { scope: 'title.function' }),
               GENERIC_MODIFIER
             ],
           },

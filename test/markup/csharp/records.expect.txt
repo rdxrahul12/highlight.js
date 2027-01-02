@@ -3,4 +3,21 @@
     <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> SomeMember { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">init</span>; }
 }
 
-<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">record</span> <span class="hljs-title">Person</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> FirstName, <span class="hljs-built_in">string</span>? MiddleName, <span class="hljs-built_in">string</span> LastName</span>)</span>;
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">record</span> <span class="hljs-title function_">Person</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> FirstName, <span class="hljs-built_in">string</span>? MiddleName, <span class="hljs-built_in">string</span> LastName</span>);
+
+<span class="hljs-keyword">record</span> <span class="hljs-title function_">Point</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> X, <span class="hljs-built_in">int</span> Y</span>);
+
+<span class="hljs-keyword">record</span> <span class="hljs-keyword">struct</span> <span class="hljs-title function_">Size</span>(<span class="hljs-params"><span class="hljs-built_in">double</span> Width, <span class="hljs-built_in">double</span> Height</span>);
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">readonly</span> <span class="hljs-keyword">record</span> <span class="hljs-keyword">struct</span> <span class="hljs-title">Money</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">decimal</span> Amount { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">init</span>; }
+}
+
+<span class="hljs-keyword">record</span> <span class="hljs-keyword">class</span> <span class="hljs-title">Box</span>&lt;<span class="hljs-title">T</span>&gt; { }
+
+<span class="hljs-keyword">record</span> <span class="hljs-title">Labrador</span> : <span class="hljs-title">Dog</span>;
+<span class="hljs-keyword">return</span> obj.<span class="hljs-keyword">record</span> ?? <span class="hljs-literal">null</span>;
+<span class="hljs-keyword">var</span> x = obj.<span class="hljs-keyword">record</span> + <span class="hljs-number">1.0</span>;
+<span class="hljs-keyword">return</span> <span class="hljs-keyword">record</span>.Value ?? <span class="hljs-literal">null</span>;
+<span class="hljs-keyword">var</span> x = <span class="hljs-keyword">record</span>.Value + <span class="hljs-number">1.0</span>;
