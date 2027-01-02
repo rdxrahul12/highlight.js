@@ -22,6 +22,16 @@
 <span class="hljs-number">-0W</span>
 <span class="hljs-number">0Wf</span>
 <span class="hljs-number">2020.01.01</span>
-<span class="hljs-number">2020.01</span>.01D12:<span class="hljs-number">34</span>:<span class="hljs-number">56.000000000</span>
+<span class="hljs-number">2020.01.01D12:34:56.000000000</span>
 <span class="hljs-number">0D12:34:56.000000000</span>
 <span class="hljs-literal">1b</span>_
+<span class="hljs-number">0Ni</span>
+<span class="hljs-number">0Wi</span>
+<span class="hljs-number">0Np</span>
+<span class="hljs-number">0Nm</span>
+<span class="hljs-number">0Nz</span>
+<span class="hljs-number">0Nn</span>
+x0N
+foo0N
+<span class="hljs-number">2020.01.01T12:34:56.789</span>
+<span class="hljs-number">2020.01.01D12:34:56.000000000</span>

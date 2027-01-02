@@ -196,10 +196,12 @@ export default function(hljs) {
     className: 'number',
     relevance: 0,
     variants: [
+      // datetime / timestamp: 2020.01.01T12:34:56.789, 2020.01.01D12:34:56.789
+      { begin: /-?\b\d{4}\.\d{2}\.\d{2}[DT]\d{2}:\d{2}:\d{2}(\.\d+)?(?![A-Za-z0-9])/ },
       // date: 2020.01.01
       { begin: /-?\b\d{4}\.\d{2}\.\d{2}(?![A-Za-z0-9])/ },
       // timespan: 0D12:34:56.000
-      { begin: /-?0D\d{2}:\d{2}:\d{2}(\.\d+)?(?![A-Za-z0-9])/ }
+      { begin: /-?\b0D\d{2}:\d{2}:\d{2}(\.\d+)?(?![A-Za-z0-9])/ }
     ]
   };
 
@@ -209,8 +211,8 @@ export default function(hljs) {
     variants: [
       // hexadecimal integer: 0x1a
       { begin: /-?\b0[xX][0-9a-fA-F]+(?![A-Za-z0-9])/ },
-      // null and infinity atoms, optionally typed: 0N, 0Nh, 0Ne, 0W, -0W
-      { begin: /-?0[NW][hbjef]?(?![A-Za-z0-9])/ },
+      // null and infinity atoms, optionally typed: 0N, 0Nh, 0Ni, 0Np, 0W, -0W
+      { begin: /-?\b0[NW][ghijefpmdzuntv]?(?![A-Za-z0-9])/ },
       // integer or float with optional exponent and type suffix:
       // 42, 1.5, 1e3, 42j, -7h, 1z (datetime), 1n (timespan), 1v (second)
       { begin: /-?\b\d+(\.\d*)?([eE][-+]?\d+)?[bhijefmdzuvtn]?(?![A-Za-z0-9])/ },
