@@ -1,0 +1,16 @@
+<span class="hljs-attr">exponent</span> = <span class="hljs-number">1e6</span>
+<span class="hljs-attr">exponent</span> = <span class="hljs-number">6.626e-34</span>
+<span class="hljs-attr">exponent</span> = <span class="hljs-number">1_000E+1_0</span>
+<span class="hljs-attr">negative</span> = -<span class="hljs-number">2.5e3</span>
+<span class="hljs-attr">hex</span> = <span class="hljs-number">0xDEAD_BEEF</span>
+<span class="hljs-attr">octal</span> = <span class="hljs-number">0o755</span>
+<span class="hljs-attr">binary</span> = <span class="hljs-number">0b1101_0110</span>
+<span class="hljs-attr">datetime</span> = <span class="hljs-number">1979-05-27T07:32:00Z</span>
+<span class="hljs-attr">datetime</span> = <span class="hljs-number">1979-05-27 00:32:00.999-07:00</span>
+<span class="hljs-attr">datetime</span> = <span class="hljs-number">1979-05-27T07:32</span>
+<span class="hljs-attr">date</span> = <span class="hljs-number">1979-05-27</span>
+<span class="hljs-attr">time</span> = <span class="hljs-number">07:32:00.5</span>
+<span class="hljs-attr">array</span> = [<span class="hljs-number">1e6</span>, <span class="hljs-number">0xFF</span>, <span class="hljs-number">1979-05-27</span>]
+<span class="hljs-attr">uuid</span> = <span class="hljs-number">550</span>e8400-e29b-<span class="hljs-number">41</span>d4-a716-<span class="hljs-number">446655440000</span>
+<span class="hljs-attr">mac</span> = <span class="hljs-number">00</span>:<span class="hljs-number">1</span>A:<span class="hljs-number">2</span>B:<span class="hljs-number">33</span>:<span class="hljs-number">44</span>:<span class="hljs-number">55</span>
+<span class="hljs-attr">ports</span> = <span class="hljs-number">80</span>:<span class="hljs-number">80</span>

@@ -17,9 +17,33 @@ export default function(hljs) {
   // succeeds, and the dotted token is split at a truncated prefix.
   const VALUE_END_RE = /(?![\d_]|\.\d)/;
 
-  const NUMBERS = {
+  // 1979-05-27, 1979-05-27T07:32:00Z, 1979-05-27 07:32
+  const DATE_TIME_RE = regex.concat(
+    VALUE_BOUNDARY_RE,
+    /\d{4}-\d{2}-\d{2}/,
+    regex.optional(regex.concat(
+      /[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?/,
+      /(Z|[+-]\d{2}:\d{2})?/
+    )),
+    /(?![\w-])/
+  );
+  // 07:32:00, but not a part of 00:1A:2B:33:44:55
+  const LOCAL_TIME_RE = /(?<![\w.:])\d{2}:\d{2}:\d{2}(\.\d+)?(?![\w:])/;
+
+  const DATE = {
     scope: 'number',
     variants: [
+      { begin: DATE_TIME_RE },
+      { begin: LOCAL_TIME_RE }
+    ]
+  };
+  const NUMBER = {
+    scope: 'number',
+    variants: [
+      // 0xDEAD_BEEF, 0o755, 0b1101
+      { begin: regex.concat(VALUE_BOUNDARY_RE, /0(x[\da-f_]+|o[0-7_]+|b[01_]+)(?!\w)/) },
+      // 1e6, 6.626e-34, but not the start of a UUID such as 550e8400-e29b-...
+      { begin: regex.concat(VALUE_BOUNDARY_RE, /\d[\d_]*(\.\d[\d_]*)?e[+-]?\d[\d_]*(?![\w.-])/) },
       { begin: regex.concat(VALUE_BOUNDARY_RE, /([+-]+)?[\d]+_[\d_]+/, VALUE_END_RE) },
       { begin: regex.concat(VALUE_BOUNDARY_RE, hljs.NUMBER_RE, VALUE_END_RE) }
     ]
@@ -80,7 +104,8 @@ export default function(hljs) {
       LITERALS,
       VARIABLES,
       STRINGS,
-      NUMBERS,
+      DATE,
+      NUMBER,
       'self'
     ],
   };
@@ -119,7 +144,8 @@ export default function(hljs) {
             LITERALS,
             VARIABLES,
             STRINGS,
-            NUMBERS
+            DATE,
+            NUMBER
           ]
         }
       }

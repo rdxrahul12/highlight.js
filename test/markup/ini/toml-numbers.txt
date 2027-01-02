@@ -1,0 +1,16 @@
+exponent = 1e6
+exponent = 6.626e-34
+exponent = 1_000E+1_0
+negative = -2.5e3
+hex = 0xDEAD_BEEF
+octal = 0o755
+binary = 0b1101_0110
+datetime = 1979-05-27T07:32:00Z
+datetime = 1979-05-27 00:32:00.999-07:00
+datetime = 1979-05-27T07:32
+date = 1979-05-27
+time = 07:32:00.5
+array = [1e6, 0xFF, 1979-05-27]
+uuid = 550e8400-e29b-41d4-a716-446655440000
+mac = 00:1A:2B:33:44:55
+ports = 80:80
